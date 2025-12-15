@@ -48,6 +48,21 @@ class LinkedList {
         }
         head = head.next; // moving head to next node
     }
+    void deleteLast(){
+        Node temp=head;
+        if (head==null) {
+            System.out.println("List is empty");
+            return;
+        }
+        if (head.next==null) { // only one node is present in the list
+            head=null;
+            return;
+        }
+        while (temp.next.next!=null) {
+            temp=temp.next;
+        }
+        temp.next=null;
+    }
     void display() {
         Node temp=head;
         while (temp!=null) {
