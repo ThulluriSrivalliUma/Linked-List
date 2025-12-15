@@ -29,6 +29,18 @@ class LinkedList {
         }
         temp.next=newNode;
     }
+    void insertBetween(int data, int left, int right){
+        Node newNode=new Node(data);
+        Node temp=head;
+        while (temp!=null && temp.next!=null) {
+            if(temp.data==left && temp.next.data==right) {
+                newNode.next = temp.next;
+                temp.next = newNode;
+                return;
+            }
+            temp=temp.next;
+        }
+    }
     void display() {
         Node temp=head;
         while (temp!=null) {
