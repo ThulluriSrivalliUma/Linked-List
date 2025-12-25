@@ -12,22 +12,15 @@ class LinkedList {
         }
         temp.next=newNode;
     }
-    void insertAtBeginning(int data) {
-        Node newNode=new Node(data);
-        newNode.next=head;
-        head=newNode;
-    }
-    void insertAtLast(int data) {
-        Node newNode=new Node(data);
-        if (head==null) { //if list is empty
-            head=newNode;
-            return;
-        }
+    boolean search(int key) {
         Node temp=head;
-        while (temp.next!=null) {
+        while (temp!=null) {
+            if (temp.data==key) {
+                return true;
+            }
             temp=temp.next;
         }
-        temp.next=newNode;
+        return false;
     }
     void insertBetween(int data, int left, int right){
         Node newNode=new Node(data);
@@ -41,14 +34,20 @@ class LinkedList {
             temp=temp.next;
         }
     }
-    void deleteFirst() {
-        if (head==null) {
-            System.out.println("List is empty!!!");
-            return;
+    void insertAfter(int key, int newData) {
+        Node node=head;
+        while (node!=null) {
+            if (node.data==key) {
+                Node newNode=new Node(newData);
+                newNode.next=node.next;
+                node.next=newNode;
+                return;
+            }
+            node=node.next;
         }
-        head = head.next; // moving head to next node
+        System.out.println("Node with value "+key+" not found.");
     }
-    void popLast(){
+    void deleteLast(){
         Node temp=head;
         if (head==null) {
             System.out.println("List is empty");
@@ -63,6 +62,7 @@ class LinkedList {
         }
         temp.next=null;
     }
+
     void display() {
         Node temp=head;
         while (temp!=null) {
