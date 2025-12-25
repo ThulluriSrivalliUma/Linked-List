@@ -34,6 +34,15 @@ class LinkedList {
             temp=temp.next;
         }
     }
+    int size() {
+        int count=0;
+        Node temp=head;
+        while (temp!=null) {
+            count++;
+            temp=temp.next;
+        }
+        return count;
+    }
     void insertAfter(int key, int newData) {
         Node node=head;
         while (node!=null) {
@@ -62,7 +71,23 @@ class LinkedList {
         }
         temp.next=null;
     }
-
+    void delete(int key) {
+        if (head==null) {
+            return;
+        }
+        if (head.data==key) {
+            head=head.next;
+            return;
+        }
+        Node temp=head;
+        while(temp.next!=null && temp.next.data!=key) {
+            temp=temp.next;
+        }
+        if (temp.next==null){
+            return;
+        }
+        temp.next=temp.next.next;
+    }
     void display() {
         Node temp=head;
         while (temp!=null) {
