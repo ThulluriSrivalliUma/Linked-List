@@ -12,6 +12,10 @@ public class Main {
         else {
             System.out.println("Element not found.");
         }
-
+        System.out.println("List before inserting the element at required position: ");
+        list.display();
+        list.insertAfter(30,40);
+        System.out.println("List after inserting the element at required position: ");
+        list.display();
     }
 }

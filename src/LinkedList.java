@@ -34,7 +34,19 @@ class LinkedList {
             temp=temp.next;
         }
     }
-
+    void insertAfter(int key, int newData) {
+        Node node=head;
+        while (node!=null) {
+            if (node.data==key) {
+                Node newNode=new Node(newData);
+                newNode.next=node.next;
+                node.next=newNode;
+                return;
+            }
+            node=node.next;
+        }
+        System.out.println("Node with value "+key+" not found.");
+    }
     void deleteLast(){
         Node temp=head;
         if (head==null) {
